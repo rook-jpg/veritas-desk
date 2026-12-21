@@ -21,7 +21,8 @@ async function init() {
     if (page === 'login') { location.replace('index.html'); return; }
     ['signin', 'logout'].forEach(id => { const el = $(id); if (el) el.hidden = true; });
     const main = document.querySelector('main');
-    if (main) {
+    // The demo notice belongs on the analyzer only, not on About.
+    if (main && page === 'analyzer') {
       const b = document.createElement('div');
       b.className = 'note';
       b.innerHTML = '<p><b>Live demo.</b> Runs entirely in your browser: claims, source audit, dates, wording and verdict. The fact-check lookup and the trained model need the Python server, so this demo uses the heuristic fallback. The README shows how to run the full pipeline.</p>';
