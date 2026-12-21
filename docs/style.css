@@ -92,7 +92,7 @@ body::before {
 nav { display: flex; align-items: center; gap: 4px; }
 nav a, nav button {
   font: 500 0.93rem var(--sans); color: var(--ink-2); text-decoration: none;
-  padding: 8px 14px; border-radius: 999px; border: 0; background: none; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 0; background: none; cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
 nav a:hover, nav button:hover { background: var(--paper-2); color: var(--ink); }
@@ -176,8 +176,8 @@ textarea { min-height: 190px; resize: vertical; line-height: 1.55; }
 .samples span { font: 600 0.74rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .chipbtn {
   font: 500 0.86rem var(--sans); cursor: pointer; color: var(--ink-2);
-  background: transparent; border: 1.5px dashed var(--line-2); border-radius: 999px; padding: 6px 14px;
-  transition: all 0.2s;
+  background: transparent; border: 1.5px dashed var(--line-2); border-radius: 999px;
+  min-height: 40px; padding: 8px 16px; transition: all 0.2s;
 }
 .chipbtn:hover { border-style: solid; border-color: var(--ink); color: var(--ink); background: var(--card); }
 
@@ -308,6 +308,7 @@ pre {
 }
 .tabs button.on { background: var(--card); color: var(--ink); box-shadow: 0 2px 8px -3px rgba(0, 0, 0, 0.25); }
 
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
 footer {
   margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line);
   color: var(--muted); font-size: 0.88rem; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between;
@@ -345,7 +346,7 @@ footer {
   .hero { padding: 22px 0 20px; }
   .panel { padding: 18px; }
   .cards { grid-template-columns: 1fr; }
-  nav a, nav button { padding: 7px 10px; font-size: 0.88rem; }
+  nav a, nav button { padding: 8px 12px; font-size: 0.88rem; }
   .btn { padding: 11px 18px; }
 }
 
