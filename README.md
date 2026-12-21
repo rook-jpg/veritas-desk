@@ -7,6 +7,29 @@ linguistic forensics, media checks, taxonomy and a calibrated verdict.
 
 **Live demo:** https://rook-jpg.github.io/veritas-desk/
 
+<p>
+  <img src="assets/analyzer-result.png" alt="The analyzer showing a pipeline of eight steps, claims found and manipulation markers" width="62%">
+  <img src="assets/analyzer-mobile.png" alt="The analyzer on a 390 pixel wide phone" width="24%">
+</p>
+
+## Design
+
+Follows the MotionCraft workflow: understand the product, pick an experience that
+fits it, then build. A tool whose product is credibility should not look like a
+generic blue SaaS dashboard, so the direction is a forensic evidence desk: warm
+paper, ink text, an editorial serif (Fraunces) over Inter, and one red proof-stamp
+accent.
+
+Motion only shows the analysis happening. Pipeline steps check off in sequence, the
+gauge sweeps and the percentage counts up, and the verdict stamps in. It is native
+CSS and vanilla JavaScript with no animation dependencies, and all of it switches
+off under `prefers-reduced-motion`. Loading, empty, error and skipped states are
+all designed rather than left blank, and steps that cannot run are shown as skipped
+instead of hidden.
+
+Checked at a 390px viewport (no horizontal overflow, no touch target under 32px)
+and with reduced motion emulated (every step visible immediately).
+
 ---
 
 ## Two ways to run it
