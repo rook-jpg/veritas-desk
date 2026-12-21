@@ -1,28 +1,78 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><title>About – Veritas Desk</title></head>
-<body data-page="about"><div class="wrap"><header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2450D6"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Veritas Desk</a>
-<nav aria-label="Main"><a href="index.html" class="">Analyzer</a><a href="about.html" class="on">About</a>
-<span id="who"></span><a id="signin" href="login.html" hidden>Sign in</a><button id="logout" hidden>Sign out</button></nav></header>
-<main><h1>Built to slow down the share button.</h1>
-<p class="lead">Veritas Desk combines a trained machine-learning classifier with a structured fact-checking process, so you see both a prediction and the reasoning behind it.</p>
-<section class="sec" style="padding-top:20px"><h2>The eight-step pipeline</h2><div class="grid">
-<div class="panel"><span class="step-n">STEP 1</span><h3>Claim decomposition</h3><p>Separates verifiable facts from opinion and extracts each claim.</p></div>
-<div class="panel"><span class="step-n">STEP 2</span><h3>Source audit</h3><p>Checks the domain for impersonation of trusted outlets.</p></div>
-<div class="panel"><span class="step-n">STEP 3</span><h3>Lateral reading</h3><p>Looks claims up in fact-checking databases (needs an API key).</p></div>
-<div class="panel"><span class="step-n">STEP 4</span><h3>Temporal alignment</h3><p>Catches old events recycled as breaking news.</p></div>
-<div class="panel"><span class="step-n">STEP 5</span><h3>Linguistic forensics</h3><p>Flags outrage wording, urgency pressure and headline mismatch.</p></div>
-<div class="panel"><span class="step-n">STEP 6</span><h3>Media forensics</h3><p>Reserved for image and video checks in a future version.</p></div>
-<div class="panel"><span class="step-n">STEP 7</span><h3>Taxonomy</h3><p>Names how a claim is distorted: fabricated, false context, impostor and more.</p></div>
-<div class="panel"><span class="step-n">STEP 8</span><h3>Calibrated verdict</h3><p>Reports a verdict with a confidence score, and says Unverified when evidence is thin.</p></div>
-</div></section>
-<section class="sec"><h2>Accuracy and limits</h2><div class="note">
-<p>The classifier is trained by you with <code>train.py</code>, which prints its accuracy on articles it has never seen. Test accuracy on the Kaggle dataset is not the same as accuracy on today’s news, so expect lower results on new topics and writing styles.</p>
-<p>The model reads writing patterns. It cannot confirm that an event really happened. Turn on the fact-check lookup and read the sources before you share.</p></div></section>
-<section class="sec"><h2>Built with</h2><div class="grid">
-<div class="panel"><h3>Frontend</h3><p>Plain HTML, CSS and JavaScript with light and dark themes.</p></div>
-<div class="panel"><h3>Backend</h3><p>Python and Flask with a SQLite user database and hashed passwords.</p></div>
-<div class="panel"><h3>Model</h3><p>scikit-learn TF-IDF features with logistic regression.</p></div></div></section>
-</main><footer>Veritas Desk · A student project.</footer></div>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About: Veritas Desk</title>
+<meta name="description" content="How Veritas Desk reaches a verdict, what each of its eight steps does, and the honest limits of its trained model.">
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317181c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="about">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="index.html" aria-label="Veritas Desk home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17181c"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Veritas Desk
+  </a>
+  <nav aria-label="Main">
+    <a href="index.html">Analyzer</a>
+    <a href="about.html" class="on" aria-current="page">About</a>
+    <span id="who"></span><a id="signin" href="login.html" hidden>Sign in</a><button id="logout" hidden>Sign out</button>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="eyebrow">About</div>
+    <h1>Built to slow down <em>the share button.</em></h1>
+    <p class="lead">Veritas Desk pairs a trained classifier with a structured fact-checking process, so you see a prediction and the reasoning behind it, not a score on its own.</p>
+  </section>
+
+  <section class="how reveal" style="margin-top:20px" aria-labelledby="steps-h">
+    <h2 id="steps-h">The eight-step pipeline</h2>
+    <p>Every step reports what it found. If one cannot run, it says so.</p>
+    <div class="cards" style="grid-template-columns:repeat(4,1fr)">
+      <article class="card"><div class="n">STEP 1</div><h3>Claim decomposition</h3><p>Separates verifiable facts from opinion and extracts each claim.</p></article>
+      <article class="card"><div class="n">STEP 2</div><h3>Source audit</h3><p>Checks the domain for impersonation of trusted outlets.</p></article>
+      <article class="card"><div class="n">STEP 3</div><h3>Lateral reading</h3><p>Looks claims up in fact-checking databases. Needs the Python server and an API key.</p></article>
+      <article class="card"><div class="n">STEP 4</div><h3>Temporal alignment</h3><p>Catches old events recycled as breaking news.</p></article>
+      <article class="card"><div class="n">STEP 5</div><h3>Linguistic forensics</h3><p>Flags outrage wording, urgency pressure and headline mismatch.</p></article>
+      <article class="card"><div class="n">STEP 6</div><h3>Media forensics</h3><p>Reserved for image and video checks. Not built yet.</p></article>
+      <article class="card"><div class="n">STEP 7</div><h3>Taxonomy</h3><p>Names how a claim is distorted: fabricated, false context, impostor and more.</p></article>
+      <article class="card"><div class="n">STEP 8</div><h3>Calibrated verdict</h3><p>Reports a verdict with a confidence score, and says Unverified when evidence is thin.</p></article>
+    </div>
+  </section>
+
+  <section class="how reveal prose" aria-labelledby="limits-h">
+    <h2 id="limits-h">Accuracy and limits</h2>
+    <div class="note"><p><b>The trained model is weaker than its headline number.</b> It scores 97.62% on held-out articles from its own training corpus, but only 57% to 67% on a different corpus. That corpus separates fake from real by source formatting, such as wire-service datelines and stock-photo captions, rather than by truth.</p></div>
+    <p>So this page does not quote 97.62% as the accuracy. The model reads writing patterns. It cannot confirm that an event really happened, and it will be less reliable on sources and topics it has not seen.</p>
+    <p>The live demo on GitHub Pages runs a lighter, rule-based engine in your browser rather than the trained model, for exactly that reason. The full write-up is in <a href="https://github.com/rook-jpg/veritas-desk/blob/main/MODEL.md" rel="noopener">MODEL.md</a>.</p>
+  </section>
+
+  <section class="how reveal" aria-labelledby="built-h">
+    <h2 id="built-h">Built with</h2>
+    <div class="cards" style="grid-template-columns:repeat(3,1fr)">
+      <article class="card"><div class="n">FRONTEND</div><h3>Plain HTML, CSS, JS</h3><p>No framework and no dependencies. Motion is native CSS and respects reduced-motion settings.</p></article>
+      <article class="card"><div class="n">BACKEND</div><h3>Python and Flask</h3><p>SQLite user database with hashed passwords, plus the full pipeline.</p></article>
+      <article class="card"><div class="n">MODEL</div><h3>scikit-learn</h3><p>TF-IDF features with logistic regression, trained on the ISOT corpus.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Veritas Desk · A student project.</span>
+  <a href="https://github.com/rook-jpg/veritas-desk" rel="noopener">Source on GitHub</a>
+</footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

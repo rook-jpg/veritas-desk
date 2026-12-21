@@ -1,16 +1,46 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"><title>Sign in – Veritas Desk</title></head>
-<body data-page="login"><div class="auth">
-<section class="art"><a class="brand" href="about.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2450D6"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Veritas Desk</a>
-<div><h1>Truth takes a process.</h1><p>Every story you check goes through an eight-step verification pipeline, from claim extraction to a calibrated verdict.</p></div>
-<p>Free account. Your text is analyzed on your own server.</p></section>
-<section class="form"><div class="panel">
-<div class="tabs" role="tablist"><button class="on" data-mode="login" type="button">Sign in</button><button data-mode="register" type="button">Create account</button></div>
-<form id="authForm">
-<div id="nameField" hidden><label for="name">Full name</label><input id="name" autocomplete="name"></div>
-<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
-<label for="password">Password (8+ characters)</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
-<button class="btn go" id="submit">Sign in</button><p class="msg" id="err" role="alert"></p></form></div></section></div>
-<script src="app.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in: Veritas Desk</title>
+<meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2317181c'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="about.html" aria-label="About Veritas Desk">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#17181c"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Veritas Desk
+    </a>
+  </header>
+  <main class="auth">
+    <div class="hero" style="padding-top:8px">
+      <div class="eyebrow">Account</div>
+      <h1 style="font-size:2.4rem">Truth takes <em>a process.</em></h1>
+      <p class="lead">Every story you check goes through an eight-step pipeline, from claim extraction to a calibrated verdict.</p>
+    </div>
+    <div class="panel">
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button class="on" data-mode="login" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button data-mode="register" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <form id="authForm" novalidate>
+        <div id="nameField" hidden><label for="name">Full name</label><input id="name" autocomplete="name"></div>
+        <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password (8+ characters)</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+        <div class="row"><button class="btn go" id="submit"><span class="spin" aria-hidden="true"></span><span>Sign in</span></button></div>
+        <p class="msg" id="err" role="alert"></p>
+      </form>
+    </div>
+    <p style="color:var(--muted);font-size:.88rem;text-align:center;margin-top:18px">Accounts need the Python server. Your text is analysed on your own machine.</p>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
