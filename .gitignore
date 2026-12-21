@@ -7,7 +7,6 @@ env/
 # local state and secrets
 .env
 backend/users.db
-backend/model.joblib
 backend/data/*.csv
 !backend/data/.gitkeep
 

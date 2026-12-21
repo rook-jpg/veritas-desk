@@ -18,7 +18,7 @@ linguistic forensics, media checks, taxonomy and a calibrated verdict.
 | Temporal alignment | yes | yes |
 | Linguistic forensics | yes | yes |
 | Taxonomy and verdict | yes | yes |
-| Trained scikit-learn model | no | yes, after you train it |
+| Trained scikit-learn model | no | yes, included |
 | Google Fact Check lookup | no | yes, with a free API key |
 | Accounts and saved sessions | no, there is no server | yes, SQLite |
 
@@ -33,11 +33,10 @@ and it says so in the pipeline output rather than pretending.
 3. `python -m venv .venv` then activate it (Windows: `.venv\Scripts\activate`,
    macOS and Linux: `source .venv/bin/activate`)
 4. `pip install -r requirements.txt`
-5. **Train the model** for real predictions:
-   - Download the "Fake and Real News Dataset" from Kaggle (Clément Bisaillon).
-   - Put `Fake.csv` and `True.csv` into `backend/data/`.
-   - `python train.py --fake data/Fake.csv --real data/True.csv`
-   - The script prints the measured accuracy on 20% held-out articles.
+5. **The model ships already trained** in `backend/model.joblib`, so predictions work on the first run. To retrain:
+   - Put the dataset CSVs in `backend/data/`.
+   - `python train.py --csv data/train.csv --test data/test.csv`
+   - Read [MODEL.md](MODEL.md) before quoting the accuracy it prints.
 6. `python app.py` and open http://127.0.0.1:5000
 
 ### Optional: live fact-check lookup
@@ -89,9 +88,9 @@ Train the model and the full range opens up.
 ## Limitations
 
 - **Results are decision support, not a ruling.** Always check primary sources.
-- **The model is only as good as its training data.** It learns the Kaggle
-  corpus, so it is strongest on US political news from that period and weaker on
-  anything else.
+- **The model is only as good as its training data.** It scores 97.62% on a
+  held-out split of its own corpus but 56.94% on a different corpus, because that
+  data separates by source formatting rather than by truth. See [MODEL.md](MODEL.md).
 - **Linguistic rules are heuristics.** Outrage wording is a signal, not proof,
   and honest reporting sometimes carries it.
 - **No image or video forensics.** Step 6 is reported as skipped.
