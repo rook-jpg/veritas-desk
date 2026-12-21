@@ -70,12 +70,12 @@ body::before {
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
 
-.skip {
+.skip-link {
   position: absolute; left: 14px; top: -60px; z-index: 50;
   background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none;
   transition: top 0.2s var(--ease);
 }
-.skip:focus { top: 12px; }
+.skip-link:focus { top: 12px; }
 
 /* ---------- header ---------- */
 .top {
