@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><title>Analyzer – Veritas Desk</title></head>
+<body data-page="analyzer"><div class="wrap"><header class="top"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2450D6"/><path d="M8 17l5 5 11-12" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Veritas Desk</a>
+<nav aria-label="Main"><a href="index.html" class="on">Analyzer</a><a href="about.html" class="">About</a>
+<span id="who"></span><a id="signin" href="login.html" hidden>Sign in</a><button id="logout" hidden>Sign out</button></nav></header>
+<main><h1>Check a story before you share it.</h1>
+<p class="lead">Paste a headline, article or post. Veritas Desk predicts whether it is fake and runs it through the full verification pipeline.</p>
+<div class="note" id="modelNote" hidden style="margin-bottom:20px"><p><b>Model not trained yet.</b> Results use a basic fallback. Follow the README to train the model for accurate predictions.</p></div>
+<section class="desk">
+<div class="panel"><h2>Story to check</h2>
+<label for="headline">Headline (optional)</label><input id="headline">
+<label for="url">Source link (optional)</label><input id="url" placeholder="https://…">
+<label for="text">Article or post text</label><textarea id="text" placeholder="Paste the text here…"></textarea>
+<div class="row"><button class="btn go" id="go">Analyze</button><button class="btn" id="clear">Clear</button>
+<span style="color:var(--muted);font-size:.9rem">Examples: <button class="btn" data-s="fake" style="padding:4px 12px">Fake</button> <button class="btn" data-s="real" style="padding:4px 12px">Real</button></span></div>
+<p class="msg" id="err" role="alert"></p></div>
+<div class="panel" id="result" aria-live="polite"><div class="empty">Your prediction and verdict will appear here.</div></div>
+</section>
+<section id="out" hidden><div class="results">
+<div class="panel"><h2>Verification pipeline</h2><ol class="steps" id="steps"></ol></div>
+<div class="panel"><h2>Claims found</h2><ul class="claims" id="claims"></ul>
+<h2 style="margin-top:20px">Manipulation markers</h2><div class="flags" id="flags"></div>
+<details><summary>Structured JSON output</summary><pre id="json"></pre></details></div></div></section>
+</main><footer>Veritas Desk · Results are decision support, not a final ruling. Always check primary sources.</footer></div>
+<script src="engine.js"></script><script src="app.js"></script></body></html>

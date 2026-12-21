@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# local state and secrets
+.env
+backend/users.db
+backend/model.joblib
+backend/data/*.csv
+!backend/data/.gitkeep
+
+.DS_Store
+Thumbs.db
