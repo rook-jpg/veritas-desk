@@ -71,11 +71,10 @@ const statusClass = s => ({VERIFIED:'c-good', REFUTED:'c-bad'}[s] || 'c-neu');
 
 function render(r) {
   const p = r.prediction, pct = Math.round(p.fake_probability * 100), fake = p.label === 'LIKELY FAKE';
-  const color = fake ? 'var(--bad)' : 'var(--good)';
   $('result').innerHTML = `
-    <div class="gauge"><svg viewBox="0 0 200 110" role="img" aria-label="Fake probability ${pct} percent">
+    <div class="gauge ${fake ? 'is-fake' : 'is-real'}"><svg viewBox="0 0 200 110" role="img" aria-label="Fake probability ${pct} percent">
       <path class="arc bg" d="M10 100 A90 90 0 0 1 190 100" pathLength="283"/>
-      <path class="arc fg" id="fg" d="M10 100 A90 90 0 0 1 190 100" pathLength="283" style="stroke:${color}"/></svg>
+      <path class="arc fg" id="fg" d="M10 100 A90 90 0 0 1 190 100" pathLength="283"/></svg>
       <div class="num">${pct}%</div></div>
     <p class="cap">chance this text is fake · ${esc(p.source)}</p>
     <div class="verdict"><span class="stamp ${fake ? 'c-bad' : 'c-good'}">${p.label}</span>
