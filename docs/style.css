@@ -39,6 +39,9 @@
 }
 
 * { box-sizing: border-box; }
+/* An author rule such as .note { display: flex } beats the hidden attribute's
+   default display:none, so enforce it. Without this, banners marked hidden show. */
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
