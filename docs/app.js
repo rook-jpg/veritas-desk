@@ -5,8 +5,17 @@ let STANDALONE = false;
 const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = ms => new Promise(r => setTimeout(r, motionOK ? ms : 0));
 
+// Where the JSON API lives. Empty means same origin, which is right when Flask
+// serves this page. config.js can point it at a deployed backend.
+const API_BASE = String(window.VD_API_BASE || '').replace(/\/+$/, '');
+
 async function api(path, body) {
-  const r = await fetch('/api/' + path, {method: body ? 'POST' : 'GET', headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  const r = await fetch(API_BASE + '/api/' + path, {
+    method: body ? 'POST' : 'GET',
+    headers: {'Content-Type': 'application/json'},
+    credentials: 'include', // send the session cookie, same origin or not
+    body: body ? JSON.stringify(body) : undefined
+  });
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(d.error || 'Something went wrong. Is the Python server running?');
   return d;

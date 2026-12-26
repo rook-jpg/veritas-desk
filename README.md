@@ -49,6 +49,32 @@ The live demo runs the analysis entirely in your browser, so it works with no
 server and no account. The two steps it cannot do need a backend and an API key,
 and it says so in the pipeline output rather than pretending.
 
+## Calling the API from the live site
+
+The live demo runs in the browser, so it never calls the API. If you want the
+Pages site to use a real backend, three things have to line up. All three were
+missing, which is why cross-origin calls failed silently:
+
+1. **The backend must allow the page's origin.** `app.py` sends
+   `Access-Control-Allow-Origin` for every origin listed in `CORS_ORIGINS`. The
+   default already includes `https://rook-jpg.github.io`.
+2. **The page must know where the API is.** Set `window.VD_API_BASE` in
+   `docs/config.js`. Without it the page only ever calls `/api/` on its own
+   origin, which on GitHub Pages is a 404.
+3. **The session cookie must survive the cross-site hop.** A cookie marked
+   `SameSite=Lax` is not sent on a cross-site fetch, so login silently fails.
+   Run the backend with `CROSS_SITE_COOKIES=1` to get `SameSite=None; Secure`,
+   which requires HTTPS.
+
+```
+CORS_ORIGINS=https://rook-jpg.github.io \
+CROSS_SITE_COOKIES=1 \
+SECRET_KEY=<a long random string> \
+python app.py
+```
+
+`GET /api/health` is a cheap probe you can point an uptime check at.
+
 ## Run it locally
 
 1. Open this folder in VS Code, then open a terminal.
